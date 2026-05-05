@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="https://cdn.tailwindcss.com"></script></head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-md mx-auto bg-white p-6 rounded shadow text-center">
+        <a href="{% url 'dashboard' %}" class="text-indigo-600 mb-4 inline-block">&larr; Back to Dashboard</a>
+        
+        <h2 class="text-2xl font-bold mb-4">My Account</h2>
+        <img src="{{ user.avatar_url }}" alt="Avatar" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-indigo-100">
+        <p class="text-lg"><b>@{{ user.username }}</b></p>
+        <p class="text-gray-500">{{ user.email }}</p>
+        <p class="mt-4 inline-block bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full text-sm font-semibold">
+            Role: {{ user.role|upper }}
+        </p>
+    </div>
+</body>
+</html>

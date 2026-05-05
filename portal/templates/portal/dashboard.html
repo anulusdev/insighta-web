@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard | Insighta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <nav class="bg-indigo-600 p-4 text-white flex justify-between items-center shadow-lg">
+        <h1 class="text-xl font-bold">Insighta Labs+</h1>
+        <a href="{% url 'logout' %}" class="bg-indigo-800 hover:bg-indigo-900 px-4 py-2 rounded text-sm">Logout</a>
+    </nav>
+
+    <div class="max-w-6xl mx-auto mt-8 bg-white p-6 rounded shadow">
+        <h2 class="text-2xl font-bold mb-4">Profile Database</h2>
+        
+        <table class="w-full text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-200 text-gray-700">
+                    <th class="p-3 border-b">Name</th>
+                    <th class="p-3 border-b">Gender</th>
+                    <th class="p-3 border-b">Age</th>
+                    <th class="p-3 border-b">Country</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for profile in profiles %}
+                <tr class="hover:bg-gray-50 border-b border-gray-100">
+                    <td class="p-3">{{ profile.name }}</td>
+                    <td class="p-3">{{ profile.gender|title }}</td>
+                    <td class="p-3">{{ profile.age }}</td>
+                    <td class="p-3">{{ profile.country_name }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" class="p-3 text-center text-gray-500">No profiles found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- Pagination Controls -->
+        <div class="mt-6 flex justify-between items-center text-sm text-gray-600">
+            <p>Showing page <b>{{ meta.page }}</b> of <b>{{ meta.total_pages }}</b> (Total: {{ meta.total }})</p>
+            <div class="space-x-2">
+                {% if meta.links.prev %}
+                    <a href="?page={{ meta.page|add:'-1' }}" class="px-3 py-1 bg-gray-200 rounded hover:bg-gray-300">Previous</a>
+                {% endif %}
+                {% if meta.links.next %}
+                    <a href="?page={{ meta.page|add:'1' }}" class="px-3 py-1 bg-indigo-100 text-indigo-700 rounded hover:bg-indigo-200">Next</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>
